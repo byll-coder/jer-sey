@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIKS JERSEY</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #ffffff;
+            color: #111;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideMenu {
+            from {
+                right: -260px;
+            }
+
+            to {
+                right: 0;
+            }
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background: #000;
+            color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* ICONES HEADER */
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .cart-icon {
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .menu-icon {
+            font-size: 38px;
+            cursor: pointer;
+            user-select: none;
+            margin-right: 5px;
+        }
+
+        /* MENU LATERAL */
+        nav {
+            position: fixed;
+            top: 0;
+            right: -260px;
+            width: 260px;
+            height: 100%;
+            background: #111;
+            padding-top: 90px;
+            transition: 0.3s;
+        }
+
+        nav.open {
+            animation: slideMenu 0.3s forwards;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            padding: 20px 25px;
+            text-decoration: none;
+            font-size: 20px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        nav a:hover {
+            background: #333;
+        }
+
+        /* PAGE SECTIONS */
+        .hero {
+            margin-top: 110px;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: auto;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* IMAGES ACCUEIL */
+        .intro-images {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .intro-images img {
+            width: 260px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-top: 30px;
+            font-weight: bold;
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        /* PRODUITS */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            animation: fadeIn 0.7s ease-out;
+        }
+
+        .product {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            background: #fff;
+            transition: transform 0.20s ease-out, box-shadow 0.20s ease-out;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .product img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 18px;
+        }
+
+        .new-price {
+            color: #d40000;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .whatsapp-btn {
+            margin-top: 10px;
+            display: block;
+            padding: 10px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        /* RESPONSIVE MOBILE */
+        @media (max-width: 600px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .menu-icon {
+                font-size: 32px;
+            }
+
+            .cart-icon {
+                font-size: 28px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .intro-images img {
+                width: 90%;
+            }
+        }
+    </style>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById("side-menu");
+            if (nav.style.right === "0px") {
+                nav.style.right = "-260px";
+            } else {
+                nav.style.right = "0px";
+            }
+        }
+
+        function showPage(page) {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("maillots").style.display = "none";
+            document.getElementById("promo").style.display = "none";
+
+            document.getElementById(page).style.display = "block";
+            toggleMenu();
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">KIKS JERSEY</div>
+
+        <div class="header-icons">
+            <div class="cart-icon">🛒</div>
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+        </div>
+    </header>
+
+    <!-- MENU -->
+    <nav id="side-menu">
+        <a href="#" onclick="showPage('home')">Accueil</a>
+        <a href="#" onclick="showPage('maillots')">Maillots</a>
+        <a href="#" onclick="showPage('promo')">Promotion</a>
+        <a href="https://wa.me/2250171450036">Contact</a>
+    </nav>
+
+    <!-- PAGE ACCUEIL -->
+    <section id="home" class="hero">
+        <h1>Bienvenue sur KIKS JERSEY</h1>
+
+        <p>
+            Kiks Jersey est un site web de vente de maillots qui vous propose
+            des maillots originaux et de qualité premium à un prix de
+            <b>10 000 FCFA</b>.
+        </p>
+
+        <div class="intro-images">
+            <img src="What1.jpg" alt="Maillot 1">
+            <img src="I2.jpg" alt="Maillot 2">
+        </div>
+    </section>
+
+    <!-- PAGE MAILLOTS -->
+    <section id="maillots" style="display:none;">
+        <h2 class="section-title">Nos Maillots</h2>
+
+        <div class="products">
+
+            <div class="product">
+                <img src="I1.webp" alt="Real">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+
+            <div class="product">
+                <img src="I2.jpg" alt="Barça">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+
+            <div class="product">
+                <img src="I4.jpg" alt="Arsenal">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+
+            <div class="product">
+                <img src="I5.jpg" alt="City">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+
+            <div class="product">
+                <img src="Z1.jpg" alt="bayern">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+            <div class="product">
+                <img src="Z2.jpg" alt="chelsea">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+            <div class="product">
+                <img src="Z3.jpg" alt="psg">
+                <div class="price">10 000 FCFA</div>
+                <a class="whatsapp-btn" href="https://wa.me/2250171450036">Commander</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PAGE PROMOTION -->
+    <section id="promo" style="display:none;">
+        <h2 class="section-title">🔥 Promotions CAN 2025</h2>
+
+        <p style="text-align:center; max-width:700px; margin:auto; margin-bottom:25px;">
+            Spécialement pour la CAN du <b>1er décembre au 10 janvier</b>,
+            KIKS JERSEY vous fait une réduction de <b>20%</b> sur tous nos maillots !
+        </p>
+
+        <div class="products">
+
+            <div class="product">
+                <img src="What2.jpg" alt="Égypte">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+            <div class="product">
+                <img src="What3.jpg" alt="Ghana">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+            <div class="product">
+                <img src="WhatsApp Image 2025-11-17 à 15.29.55_3913a3ac.jpg" alt="Côte d'Ivoire">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+            <div class="product">
+                <img src="What4.jpg" alt="Cameroun">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+            <div class="product">
+                <img src="What6.jpg" alt="Mali">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+            <div class="product">
+                <img src="What7.jpg" alt="Burkina Faso">
+                <div class="old-price">10 000 FCFA</div>
+                <div class="new-price">8 000 FCFA</div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+
+</html>
